@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <!-- Добавляем поддержку веб-приложения -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="БГМУ 2026">
+    <meta name="theme-color" content="#2a7faa">
+    
+    <!-- Иконки для главного экрана (создадим из эмодзи, но можно заменить на свои) -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%232a7faa'>🩺</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%232a7faa'>🩺</text></svg>">
+    
+    <title>БГМУ 2026 • Подготовка</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f4f7fb;
+            color: #1a2b3c;
+            padding: 16px 12px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0b3b5c;
+            border-left: 6px solid #2a7faa;
+            padding-left: 16px;
+        }
+        .subtitle {
+            font-size: 0.95rem;
+            color: #3e5a70;
+            margin-bottom: 24px;
+            padding: 0 6px;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            flex: 1 1 auto;
+            background: #d9e3ed;
+            border: none;
+            border-radius: 40px;
+            padding: 14px 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e3b5c;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            min-width: 120px;
+        }
+        .tab-btn.active {
+            background: #2a7faa;
+            color: white;
+            box-shadow: 0 6px 10px rgba(42,127,170,0.3);
+        }
+        .section {
+            display: none;
+            background: white;
+            border-radius: 28px;
+            padding: 20px 16px;
+            box-shadow: 0 10px 25px rgba(0,20,40,0.08);
+            margin-bottom: 20px;
+        }
+        .section.active {
+            display: block;
+        }
+        .subject-block {
+            margin-bottom: 28px;
+            border-bottom: 1px dashed #cbd6e3;
+            padding-bottom: 20px;
+        }
+        .subject-block:last-child {
+            border-bottom: none;
+        }
+        .subject-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .subject-title span {
+            background: #2a7faa;
+            color: white;
+            font-size: 0.9rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        .topic-list {
+            list-style: none;
+        }
+        .topic-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 8px;
+            background: #f9fcff;
+            margin-bottom: 6px;
+            border-radius: 18px;
+            border: 1px solid #e2ecf5;
+            transition: background 0.15s;
+            font-size: 0.95rem;
+        }
+        .topic-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            accent-color: #2a7faa;
+            border-radius: 6px;
+        }
+        .topic-item label {
+            flex: 1;
+            line-height: 1.4;
+        }
+        .need-list {
+            list-style: none;
+        }
+        .need-item {
+            padding: 12px 10px;
+            margin-bottom: 6px;
+            background: #f1f6fa;
+            border-radius: 16px;
+            border-left: 4px solid #2a7faa;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .need-item.missing {
+            border-left-color: #c0392b;
+            background: #fee9e7;
+        }
+        .badge {
+            background: #2a7faa;
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge.missing {
+            background: #c0392b;
+        }
+        .badge.warning {
+            background: #e67e22;
+        }
+        .meta-note {
+            font-size: 0.85rem;
+            color: #4a5f73;
+            margin-top: 16px;
+            padding: 12px;
+            background: #e9f0f7;
+            border-radius: 20px;
+        }
+        .footer {
+            text-align: center;
+            color: #7a8b9f;
+            font-size: 0.85rem;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🩺 БГМУ 2026</h1>
+    <div class="subtitle">лечебное дело / педиатрия • подготовка по курсам</div>
+
+    <div class="tabs">
+        <button class="tab-btn active" id="tab1btn">📋 Мои курсы</button>
+        <button class="tab-btn" id="tab2btn">🎯 Программа экзаменов</button>
+    </div>
+
+    <!-- ========= РАЗДЕЛ 1: ТЕМЫ КУРСОВ (БЕЗ ДАТ) ========= -->
+    <div id="section1" class="section active">
+
+        <!-- ХИМИЯ (46 тем) -->
+        <div class="subject-block">
+            <div class="subject-title">🧪 Химия <span>Е. Строганова</span></div>
+            <ul class="topic-list">
+                <li class="topic-item"><input type="checkbox" id="chem1"><label for="chem1">1. Введение в химию. Строение атома, электронные конфигурации атомов и ионов</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem2"><label for="chem2">2. Периодический закон. Электроотрицательность</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem3"><label for="chem3">3. Расчёты с использованием понятий «массовая доля» и «молярная концентрация» (задание 26)</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem4"><label for="chem4">4. Типы химических связей и кристаллических решёток</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem5"><label for="chem5">5. Валентность. Степень окисления</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem6"><label for="chem6">6. Классификация и номенклатура неорганических веществ</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem7"><label for="chem7">7. Расчёты по уравнениям химических реакций (задания 27 и 28)</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem8"><label for="chem8">8. Классификация химических реакций в неорганической химии</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem9"><label for="chem9">9. Скорость химической реакции. Химическое равновесие</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem10"><label for="chem10">10. Электролитическая диссоциация. Гидролиз</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem11"><label for="chem11">11. Практика тестовой части на общую химию</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem12"><label for="chem12">12. Окислительно-восстановительные реакции. Электролиз</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem13"><label for="chem13">13. Общие свойства металлов и их способы получения</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem14"><label for="chem14">14. Общие свойства неметаллов и их способы получения</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem15"><label for="chem15">15. Задание 29 с металлами и неметаллами</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem16"><label for="chem16">16. Характерные химические свойства оксидов и их получение</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem17"><label for="chem17">17. Характерные химические свойства гидроксидов и их получение</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem18"><label for="chem18">18. Характерные химические свойства средних солей и их получение</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem19"><label for="chem19">19. Практика тестовой и второй части на неорганику</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem20"><label for="chem20">20. Характерные химические свойства кислых, основных, комплексных солей</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem21"><label for="chem21">21. Необратимый гидролиз бинарных соединений. Некоторые ОВР</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem22"><label for="chem22">22. ОВР с участием соединений марганца</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem23"><label for="chem23">23. Практика тестовой и второй части на органику (18.04)</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem24"><label for="chem24">24. ОВР с участием соединений хрома</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem25"><label for="chem25">25. Введение в органическую химию</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem26"><label for="chem26">26. Алканы</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem27"><label for="chem27">27. Расчёт молекулярной формулы органических веществ (задание 33)</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem28"><label for="chem28">28. Алкены</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem29"><label for="chem29">29. Циклоалканы. Алкадиены</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem30"><label for="chem30">30. Алкины</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem31"><label for="chem31">31. Практика тестовой и второй части на органику (01.05)</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem32"><label for="chem32">32. Арены</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem33"><label for="chem33">33. Одноатомные и многоатомные спирты</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem34"><label for="chem34">34. Фенолы</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem35"><label for="chem35">35. Альдегиды и кетоны</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem36"><label for="chem36">36. Практика тестовой и второй части на органику (09.05)</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem37"><label for="chem37">37. Углеводы</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem38"><label for="chem38">38. Карбоновые кислоты</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem39"><label for="chem39">39. Простые и сложные эфиры, жиры</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem40"><label for="chem40">40. Амины и аминокислоты</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem41"><label for="chem41">41. Практика тестовой и второй части на органику (16.05)</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem42"><label for="chem42">42. Качественные реакции на неорганические и органические вещества</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem43"><label for="chem43">43. 25 задание</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem44"><label for="chem44">44. ОВР с участием соединений металлов</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem45"><label for="chem45">45. ОВР с участием соединений неметаллов</label></li>
+                <li class="topic-item"><input type="checkbox" id="chem46"><label for="chem46">46. Практика тестовой и второй части (21.05)</label></li>
+            </ul>
+        </div>
+
+        <!-- БИОЛОГИЯ (36 тем) -->
+        <div class="subject-block">
+            <div class="subject-title">🧬 Биология <span>М. Ламарк</span></div>
+            <ul class="topic-list">
+                <li class="topic-item"><input type="checkbox" id="bio1"><label for="bio1">1. Биология как наука, признаки живого, уровни организации, методы</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio2"><label for="bio2">2. Методы цитологии</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio3"><label for="bio3">3. Строение клетки</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio4"><label for="bio4">4. Бактерии, грибы, лишайники, вирусы</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio5"><label for="bio5">5. Химический состав клетки</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio6"><label for="bio6">6. Энергетический обмен, фотосинтез</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio7"><label for="bio7">7. Синтез белка + задачи на биосинтез</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio8"><label for="bio8">8. Деление клетки (митоз/мейоз). Гаметогенез</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio9"><label for="bio9">9. Виды размножения. Онтогенез</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio10"><label for="bio10">10. Генетика (задачи, методы, законы)</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio11"><label for="bio11">11. Закон Моргана. Сцепленное наследование. Хромосомная теория</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio12"><label for="bio12">12. Все типы задач по генетике</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio13"><label for="bio13">13. Закономерности изменчивости</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio14"><label for="bio14">14. Ткани растений</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio15"><label for="bio15">15. Органы растений</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio16"><label for="bio16">16. Жизненные циклы растений</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio17"><label for="bio17">17. Царство животных. Простейшие. Тип Кишечнополостные</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio18"><label for="bio18">18. Типы Плоские, Круглые черви. Циклы паразитов. Тип Кольчатые черви</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio19"><label for="bio19">19. Тип Моллюски. Тип Членистоногие</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio20"><label for="bio20">20. Тип Хордовые часть 1</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio21"><label for="bio21">21. Тип Хордовые часть 2</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio22"><label for="bio22">22. Систематика всех + классы Покрытосеменных</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio23"><label for="bio23">23. Селекция и биотехнология</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio24"><label for="bio24">24. Человек: ткани, опорно-двигательная система</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio25"><label for="bio25">25. Нервная система</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio26"><label for="bio26">26. Анализаторы. Эндокринная система</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio27"><label for="bio27">27. Кровь и кровообращение. Дыхание</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio28"><label for="bio28">28. Пищеварение. Выделение. Кожа</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio29"><label for="bio29">29. Вид, критерии вида, популяция, закон Харди‑Вайнберга</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio30"><label for="bio30">30. Движущие силы эволюции</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio31"><label for="bio31">31. Результаты эволюции, адаптации, видообразование, микроэволюция</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio32"><label for="bio32">32. Типы эволюционных изменений. Доказательства эволюции</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio33"><label for="bio33">33. Макроэволюция, направления и пути эволюции</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio34"><label for="bio34">34. Экология: наука, среды обитания, экологические факторы</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio35"><label for="bio35">35. Экосистемы</label></li>
+                <li class="topic-item"><input type="checkbox" id="bio36"><label for="bio36">36. Биосфера, вещества биосферы, круговорот веществ</label></li>
+            </ul>
+        </div>
+
+        <!-- РУССКИЙ ЯЗЫК (22 темы, без сочинений) -->
+        <div class="subject-block">
+            <div class="subject-title">📖 Русский язык <span>А. Долгих</span></div>
+            <ul class="topic-list">
+                <li class="topic-item"><input type="checkbox" id="rus1"><label for="rus1">1. Задание 9 | Правописание корней</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus2"><label for="rus2">2. Задание 10 | Правописание приставок</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus3"><label for="rus3">3. Задание 11 (1 из 2) | Правописание суффиксов разных частей речи</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus4"><label for="rus4">4. Задание 11 (2 из 2) | Правописание суффиксов разных частей речи</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus5"><label for="rus5">5. Эксклюзивный разбор заданий 9-11</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus6"><label for="rus6">6. Задание 12 | Правописание окончаний глаголов и глагольных форм</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus7"><label for="rus7">7. Задание 13 | Правописание НЕ/НИ с разными частями речи</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus8"><label for="rus8">8. Задание 14 | Слитное, раздельное и дефисное правописание слов</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus9"><label for="rus9">9. Задание 15 | Правописание Н и НН в разных частях речи</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus10"><label for="rus10">10. Эксклюзивный разбор заданий 12-15</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus11"><label for="rus11">11. Задание 16 | Пунктуация в ССП и предложениях с однородными</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus12"><label for="rus12">12. Задания 17, 18 | Знаки препинания при обособленных членах</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus13"><label for="rus13">13. Задания 19, 20 | Знаки в сложных предложениях с разной связью</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus14"><label for="rus14">14. Задание 21 | Постановка знаков препинания в различных случаях</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus15"><label for="rus15">15. Эксклюзивный разбор заданий 16-21</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus16"><label for="rus16">16. Задания 4–6 | Орфоэпия и лексические нормы</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus17"><label for="rus17">17. Задание 7 | Морфологические нормы</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus18"><label for="rus18">18. Средства связи предложений в тексте</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus19"><label for="rus19">19. Стилистический анализ текстов</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus20"><label for="rus20">20. Средства языковой выразительности</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus21"><label for="rus21">21. Лексическое значение слова, средства связи в предложении</label></li>
+                <li class="topic-item"><input type="checkbox" id="rus22"><label for="rus22">22. Комплексная практика</label></li>
+            </ul>
+        </div>
+        <div class="meta-note">✅ Отмечайте пройденные темы. Курсы содержат 46 тем по химии, 36 по биологии, 22 по русскому.</div>
+    </div>
+
+    <!-- ========= РАЗДЕЛ 2: ПРОГРАММА ЭКЗАМЕНОВ (ЧТО НУЖНО ЗНАТЬ) ========= -->
+    <div id="section2" class="section">
+
+        <!-- ХИМИЯ -->
+        <div class="subject-block">
+            <div class="subject-title">🧪 Химия (программа БГМУ)</div>
+            <ul class="need-list">
+                <li class="need-item">Строение вещества (атом, связи, валентность, степень окисления) <span class="badge">есть</span></li>
+                <li class="need-item">Химические реакции (классификация, скорость, равновесие, ОВР, электролиз) <span class="badge">есть</span></li>
+                <li class="need-item">Растворы (растворимость, концентрация, диссоциация, гидролиз) <span class="badge">есть</span></li>
+                <li class="need-item">Основные классы неорганических соединений <span class="badge">есть</span></li>
+                <li class="need-item">Металлы IА–IIIА групп, железо, d-элементы (свойства, применение в медицине) <span class="badge">есть</span></li>
+                <li class="need-item missing">⚠️ Неметаллы (водород, галогены, халькогены, азот, фосфор, углерод, кремний) — систематически не выделены, только в ОВР <span class="badge missing">частично</span></li>
+                <li class="need-item">Органическая химия (теория строения, гибридизация, изомерия) <span class="badge">есть</span></li>
+                <li class="need-item">Спирты, фенолы <span class="badge">есть</span></li>
+                <li class="need-item">Альдегиды и кетоны <span class="badge">есть</span></li>
+                <li class="need-item">Карбоновые кислоты и производные <span class="badge">есть</span></li>
+                <li class="need-item">Жиры <span class="badge">есть</span></li>
+                <li class="need-item">Углеводы <span class="badge">есть</span></li>
+                <li class="need-item">Аминокислоты, белки <span class="badge">есть</span></li>
+                <li class="need-item missing">⚠️ Гетероциклические соединения. Нуклеиновые кислоты <span class="badge missing">нет в курсе</span></li>
+                <li class="need-item missing">⚠️ Синтетические высокомолекулярные вещества (полимеры, волокна) <span class="badge missing">нет в курсе</span></li>
+                <li class="need-item">Типовые расчётные навыки (массовая доля, выход, тепловой эффект) <span class="badge warning">частично (задания 26-28, 33)</span></li>
+            </ul>
+        </div>
+
+        <!-- БИОЛОГИЯ -->
+        <div class="subject-block">
+            <div class="subject-title">🧬 Биология (программа БГМУ)</div>
+            <ul class="need-list">
+                <li class="need-item">Биология как наука, методы, уровни, свойства живого <span class="badge">есть</span></li>
+                <li class="need-item">Клетка: хим. состав, органоиды, обмен, фотосинтез, биосинтез белка <span class="badge">есть</span></li>
+                <li class="need-item">Размножение: митоз, мейоз, гаметогенез, онтогенез <span class="badge">есть</span></li>
+                <li class="need-item">Генетика: законы Менделя, Моргана, изменчивость, мутации <span class="badge">есть</span></li>
+                <li class="need-item">Селекция, биотехнология <span class="badge">есть</span></li>
+                <li class="need-item">Бактерии, грибы, лишайники, вирусы <span class="badge">есть</span></li>
+                <li class="need-item">Растения: ткани, органы, систематика, семейства <span class="badge">есть</span></li>
+                <li class="need-item">Животные: простейшие, кишечнополостные, черви, моллюски, членистоногие, хордовые <span class="badge">есть</span></li>
+                <li class="need-item missing">⚠️ Детальные циклы паразитов (медицинское значение) – требуется углубление <span class="badge warning">уточнить</span></li>
+                <li class="need-item">Человек: ткани, нервная, эндокринная, опорно-двигательная <span class="badge">есть</span></li>
+                <li class="need-item">Кровь, кровообращение, дыхание, пищеварение, выделение, кожа <span class="badge">есть</span></li>
+                <li class="need-item">Анализаторы, ВНД, гигиена <span class="badge">есть</span></li>
+                <li class="need-item">Эволюция: движущие силы, доказательства, антропогенез <span class="badge">есть</span></li>
+                <li class="need-item">Экология, биосфера, круговорот веществ <span class="badge">есть</span></li>
+                <li class="need-item missing">⚠️ Медицинские приложения (вирусные болезни, профилактика, наследственные заболевания) – требуют доработки <span class="badge missing">частично</span></li>
+            </ul>
+        </div>
+
+        <!-- РУССКИЙ ЯЗЫК -->
+        <div class="subject-block">
+            <div class="subject-title">📖 Русский язык (программа БГМУ)</div>
+            <ul class="need-list">
+                <li class="need-item">Орфография (корни, приставки, суффиксы, НЕ/НИ, Н/НН, слитное/дефисное) <span class="badge">есть</span></li>
+                <li class="need-item">Пунктуация (знаки в простом и сложном предложении, обособления, вводные) <span class="badge">есть</span></li>
+                <li class="need-item">Знаки препинания при цитатах, кавычках <span class="badge warning">вероятно, в задании 21</span></li>
+                <li class="need-item">Культура речи: орфоэпия, лексика, морфология, синтаксические нормы <span class="badge">есть</span></li>
+                <li class="need-item">Функциональные стили, типы речи, средства выразительности <span class="badge">есть (стилистический анализ)</span></li>
+            </ul>
+        </div>
+
+        <div class="meta-note">
+            ⚠️ Красным выделены темы, которые отсутствуют в курсах или требуют самостоятельного изучения. Рекомендуем использовать дополнительные материалы (учебники, справочники).
+        </div>
+    </div>
+
+    <div class="footer">
+        ✎ Отмечай пройденное • готовься системно • поступление 2026
+    </div>
+</div>
+
+<script>
+    // Переключение табов
+    const tab1btn = document.getElementById('tab1btn');
+    const tab2btn = document.getElementById('tab2btn');
+    const section1 = document.getElementById('section1');
+    const section2 = document.getElementById('section2');
+
+    tab1btn.addEventListener('click', () => {
+        section1.classList.add('active');
+        section2.classList.remove('active');
+        tab1btn.classList.add('active');
+        tab2btn.classList.remove('active');
+    });
+
+    tab2btn.addEventListener('click', () => {
+        section2.classList.add('active');
+        section1.classList.remove('active');
+        tab2btn.classList.add('active');
+        tab1btn.classList.remove('active');
+    });
+
+    // Сохранение состояний чекбоксов в localStorage
+    window.addEventListener('load', function() {
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(checkbox => {
+            const id = checkbox.id;
+            const saved = localStorage.getItem(id);
+            if (saved !== null) {
+                checkbox.checked = saved === 'true';
+            }
+        });
+    });
+
+    document.addEventListener('change', function(e) {
+        if (e.target.type === 'checkbox') {
+            localStorage.setItem(e.target.id, e.target.checked);
+        }
+    });
+</script>
+</body>
+</html>
